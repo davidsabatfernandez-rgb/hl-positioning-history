@@ -1,0 +1,56 @@
+name: collect
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"      # cada 30 min (GitHub puede retrasarlo; la hora real va en cada instantánea)
+  workflow_dispatch:
+    inputs:
+      ws_seconds:
+        description: "segundos escuchando el canal de trades"
+        default: "60"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rama de datos
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git clone --depth 1 --branch data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store
+          else
+            mkdir store && cd store && git init -q -b data
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q websockets==15.0.1
+
+      - name: Instantánea
+        run: python -m collector.run --out store/data/snapshots --state store/state --ws-seconds "${{ github.event.inputs.ws_seconds || '60' }}"
+
+      - name: Guardar en la rama data
+        working-directory: store
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "snapshot $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do
+            git push -q origin data && exit 0
+            git pull -q --rebase origin data || true
+            sleep 5
+          done
+          exit 1
