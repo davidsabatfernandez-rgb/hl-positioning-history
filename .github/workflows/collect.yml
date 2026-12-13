@@ -7,7 +7,7 @@ on:
     inputs:
       ws_seconds:
         description: "segundos escuchando el canal de trades"
-        default: "60"
+        default: "150"
 
 permissions:
   contents: write
@@ -39,7 +39,7 @@ jobs:
       - run: pip install -q websockets==15.0.1
 
       - name: Instantánea
-        run: python -m collector.run --out store/data/snapshots --state store/state --ws-seconds "${{ github.event.inputs.ws_seconds || '60' }}"
+        run: python -m collector.run --out store/data/snapshots --state store/state --ws-seconds "${{ github.event.inputs.ws_seconds || '150' }}"
 
       - name: Guardar en la rama data
         working-directory: store

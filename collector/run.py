@@ -29,7 +29,7 @@ WS = "wss://api.hyperliquid.xyz/ws"
 WEIGHT_PER_MIN = 800
 W_STATE, W_DEFAULT = 2, 20          # clearinghouseState = 2; resto de info = 20 (doc de rate limits)
 POOL_MAX = 4000
-MIN_TRADE_USD = 10_000              # una cartera entra al grupo si se la ve en una operación BTC ≥ 10 k$
+MIN_TRADE_USD = 1_000               # una cartera entra al grupo si se la ve en una operación BTC ≥ 1 k$
 MAX_STATES = 900                    # lecturas de posición por pasada
 MAX_ORDERS = 120                    # carteras (las de más nocional) a las que se piden órdenes
 MAX_PNL = 40                        # PnL histórico nuevos por pasada
@@ -204,7 +204,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("data/snapshots"))
     ap.add_argument("--state", type=Path, default=Path("state"))
-    ap.add_argument("--ws-seconds", type=float, default=60)
+    ap.add_argument("--ws-seconds", type=float, default=150)
     a = ap.parse_args(argv)
     print(json.dumps(run(a.out, a.state, a.ws_seconds), indent=2, ensure_ascii=False))
 

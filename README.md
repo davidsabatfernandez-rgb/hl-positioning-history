@@ -33,7 +33,7 @@ si no, `ENTRADA_COMPRA` / `ENTRADA_VENTA` (p. ej. stop de compra para entrar en 
   Equivalencias aproximadas con HyperTracker: Muy rentable ≈ Smart Money, Élite ≈ Money Printer, Quemado ≈ Giga-Rekt.
 
 ## Limitaciones (leer antes de sacar conclusiones)
-- **Cobertura parcial.** Sólo carteras vistas en operaciones BTC ≥ 10 k$ desde que arrancó el recolector. Crece con
+- **Cobertura parcial.** Sólo carteras vistas en operaciones BTC ≥ 1 k$ (2,5 min de escucha por pasada) desde que arrancó el recolector. Crece con
   los días. La cobertura del OI va en cada fila: no comparar filas con coberturas muy distintas sin normalizar.
 - **Órdenes sólo de las 120 carteras con más nocional.**
 - **Etiquetas point-in-time.** El grupo por PnL es el que se conocía en la hora de la fila (se refresca como mucho una
